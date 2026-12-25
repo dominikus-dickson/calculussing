@@ -9,7 +9,7 @@ function peta(){
     b.topik.forEach(t=>{const d=kelar(t),h=Save.s.t[t.id]||0,e=el('button',t===pil?'saranin':'',`<i class="${d?'ya':h?'jln':''}"></i><span>${t.t}<small>${t.s}</small></span>`);e.onclick=()=>masuk(t);u.append(e);});k.append(u);lembar(k);};
   let raf=0,on=1;
   function lukis(){const W=P.clientWidth,J=148,Y0=250,HH=Y0+J*(n-1)+214,cx=W/2,A=min(118,W*.27),X=i=>cx+(i%2?A:-A),Y=i=>Y0+i*J,F=max(62,W/7);
-    sv.setAttribute('viewBox',`0 0 ${W} ${HH}`);sv.style.height=HH+'px';const s0=langit(0).s,sb=langit(11).s;
+    sv.setAttribute('viewBox',`0 0 ${W} ${HH}`);sv.style.height=HH+'px';const s0=langit(0).s;P.parentNode&&document.documentElement.style.setProperty('--langit',s0[0]);const sb=langit(11).s;
     const gr=(id,...c)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${c.map((q,i)=>`<stop offset="${i/(c.length-1)}" stop-color="${q}"/>`).join('')}</linearGradient>`;
     const yy=(i,x,y,am=15)=>y+am*sin(x/F+i*2.1)+am*.5*sin(x/F*2.3+i),bukit=(i,y,am,bw)=>{let d=`M0 ${yy(i,0,y,am).toFixed(1)}`;for(let x=8;x<=W+8;x+=8)d+=`L${x} ${yy(i,x,y,am).toFixed(1)}`;return d+`V${bw}H0Z`;};
     let o='<defs>'+gr('lg0',...s0)+gr('sb',sb[1],sb[2])+`<clipPath id="pg"><path d="${bukit(0,Y0-74,15,HH)}"/></clipPath>`+BAB.map((_,i)=>gr('b'+i,campur(langit(i).h[0],langit(i).s[1],.42),langit(i).h[1])).join('')+`<linearGradient id="lp"><stop offset="0" stop-color="${KN}" stop-opacity=".8"/><stop offset="1" stop-color="${KN}" stop-opacity="0"/></linearGradient></defs>`;

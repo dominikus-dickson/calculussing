@@ -12,7 +12,7 @@ b.k{font-weight:400;color:var(--kuning)}
 .utama:active,.sisi:active{transform:scale(.98)}
 .sisi{min-height:60px;padding:10px 20px;border-radius:16px;background:var(--up);font-weight:500}
 
-#nav{flex:none;z-index:20;display:flex;justify-content:center;gap:8px;padding:6px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--bg)}
+#nav{flex:none;z-index:20;display:flex;justify-content:center;gap:8px;padding:6px 12px max(8px,env(safe-area-inset-bottom,0px));background:var(--bg)}
 #nav button{flex:1;white-space:nowrap;max-width:150px;min-height:52px;display:grid;justify-items:center;gap:2px;font-size:13px;color:var(--in2);border-radius:12px}
 #nav button[aria-current]{color:var(--ink);font-weight:500}
 #nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -60,7 +60,7 @@ b.k{font-weight:400;color:var(--kuning)}
 .pf{border-radius:14px;background:var(--st);padding:2px}.pf summary{min-height:48px;padding:12px 14px;cursor:pointer;font-weight:500}.pf[open] .lg{padding:0 4px 4px}.pf .lk{background:var(--bg)}
 .gs{display:grid;gap:4px;padding:10px 14px;border-radius:14px;background:var(--st)}.gs input{width:100%;height:36px;accent-color:var(--kuning)}
 .ist{display:inline;padding:0;border-bottom:1.5px dotted var(--in2);line-height:1.2}
-.kaki{position:sticky;bottom:0;z-index:6;display:flex;gap:10px;padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px));background:var(--bg);width:100%;max-width:672px;margin-inline:auto}
+.kaki{position:sticky;bottom:0;z-index:6;display:flex;gap:10px;padding:10px 16px max(14px,env(safe-area-inset-bottom,0px));background:var(--bg);width:100%;max-width:672px;margin-inline:auto}
 .kaki .utama{flex:1}.utama small{overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
 .utama.pindah{color:var(--ink);background:var(--langit);box-shadow:inset 0 0 0 2px rgba(247,240,228,.75)}.utama.pindah small{color:#F1E8F2}
 .masuk>*{animation:naik .45s both cubic-bezier(.05,.7,.1,1)}@keyframes naik{from{opacity:0;transform:translateY(12px)}}
@@ -132,4 +132,11 @@ b.k{font-weight:400;color:var(--kuning)}
 h1 b,h2 b{font-weight:400;font-style:italic}
 
 /* mode app, isinya gak ketutup jam dan baterai */
-body{padding-top:env(safe-area-inset-top)}
+body{padding-top:env(safe-area-inset-top,0px)}
+/* peta: langitnya naik sampe belakang jam */
+body:has(.peta){padding-top:0}
+.peta{box-sizing:content-box;border-top:env(safe-area-inset-top,0px) solid var(--langit,#272729)}
+body:has(.peta)::before{content:"";position:absolute;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px)*1.25);z-index:15;pointer-events:none;background:linear-gradient(var(--langit,#272729) 45%,transparent)}
+/* iPhone, app yang dipasang: 100% dan inset:0 kependekan setinggi area jam (WebKit 301108), 100vh setinggi layar */
+@media(display-mode:standalone),(display-mode:fullscreen){html,body{height:100vh;overflow:visible}body{position:relative;inset:auto}}
+html.pasang,.pasang body{height:100vh;overflow:visible}.pasang body{position:relative;inset:auto}

@@ -1,0 +1,33 @@
+// Peta. Satu malam di jalan, 12 perhentian dari matahari terbenam sampai subuh
+function peta(){
+  const app=$('#app');app.innerHTML='';const P=el('div','peta');app.append(P);const n=BAB.length,nx=berikut(),KINI=nx?nx.bab:n-1,sudah=TOPIK.filter(kelar).length;
+  P.innerHTML=`<header><h1>Calculussing</h1><p>${sudah?`${sudah}/${TOPIK.length} topik`:`${TOPIK.length} topik`}</p></header>`;
+  const sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('aria-hidden','true');P.prepend(sv);
+  const masuk=t=>{const q=P.querySelector(`.titik[data-i="${t.bab}"]`)?.getBoundingClientRect();lembarTutup();tirai(t.bab,innerWidth/2,jepit((q?.top||300)+20,0,innerHeight),()=>go('t-'+t.id));};
+  // daftar topik satu chapter
+  const buka=i=>{const b=BAB[i],k=el('div');k.setAttribute('role','dialog');k.setAttribute('aria-label',b.t);k.innerHTML=`<small class="kc">${b.n}</small><h2>${b.t}</h2><p class="kd">${b.topik.filter(kelar).length}/${b.topik.length} topik</p>`;const pil=b.topik.find(t=>!kelar(t))||null,u=el('div','dt rute');
+    b.topik.forEach(t=>{const d=kelar(t),h=Save.s.t[t.id]||0,e=el('button',t===pil?'saranin':'',`<i class="${d?'ya':h?'jln':''}"></i><span>${t.t}<small>${t.s}</small></span>`);e.onclick=()=>masuk(t);u.append(e);});k.append(u);lembar(k);};
+  let raf=0,on=1;
+  function lukis(){const W=P.clientWidth,J=148,Y0=250,HH=Y0+J*(n-1)+214,cx=W/2,A=min(118,W*.27),X=i=>cx+(i%2?A:-A),Y=i=>Y0+i*J,F=max(62,W/7);
+    sv.setAttribute('viewBox',`0 0 ${W} ${HH}`);sv.style.height=HH+'px';const s0=langit(0).s,sb=langit(11).s;
+    const gr=(id,...c)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${c.map((q,i)=>`<stop offset="${i/(c.length-1)}" stop-color="${q}"/>`).join('')}</linearGradient>`;
+    const yy=(i,x,y,am=15)=>y+am*sin(x/F+i*2.1)+am*.5*sin(x/F*2.3+i),bukit=(i,y,am,bw)=>{let d=`M0 ${yy(i,0,y,am).toFixed(1)}`;for(let x=8;x<=W+8;x+=8)d+=`L${x} ${yy(i,x,y,am).toFixed(1)}`;return d+`V${bw}H0Z`;};
+    let o='<defs>'+gr('lg0',...s0)+gr('sb',sb[1],sb[2])+`<clipPath id="pg"><path d="${bukit(0,Y0-74,15,HH)}"/></clipPath>`+BAB.map((_,i)=>gr('b'+i,campur(langit(i).h[0],langit(i).s[1],.42),langit(i).h[1])).join('')+`<linearGradient id="lp"><stop offset="0" stop-color="${KN}" stop-opacity=".8"/><stop offset="1" stop-color="${KN}" stop-opacity="0"/></linearGradient></defs>`;
+    o+=`<rect width="${W}" height="${Y0}" fill="url(#lg0)"/><circle cx="${cx+A*.9}" cy="${Y0-66}" r="46" fill="#FFD9A0"/>`;
+    const pohon=(x,y,h,c)=>`<path d="M${x} ${y-h}l${h*.32} ${h}h${-h*.64}Z" fill="${c}"/>`,rumah=(x,y,c)=>`<path d="M${x-13} ${y}v-15l13-11 13 11v15Z" fill="${c}"/><rect x="${x-7}" y="${y-13}" width="5" height="7" fill="#FFE2B0"/><rect x="${x+3}" y="${y-13}" width="5" height="7" fill="#FFE2B0"/>`;
+    for(let i=0;i<n;i++){const y=Y(i)-74,h=langit(i).h,sd=i%2?-1:1,bx=cx+sd*min(W*.4,A+60);o+=[0,18,34].map((dx,k)=>pohon(bx-sd*dx,yy(i,bx-sd*dx,y)+5,[30,21,26][k],campur(h[0],h[1],.5))).join('');if(i%3===1){const hx=cx-sd*min(W*.4,A+52);o+=rumah(hx,yy(i,hx,y)+5,campur(h[1],'#0F0F11',.55));}
+      o+=`<path d="${bukit(i,y,15,y+J+90)}" fill="url(#b${i})"/>`;if(i>=5&&i<=9)for(let k=0;k<9;k++)o+=`<circle cx="${(k*137+i*71)%W}" cy="${y+44+(k*31+i*17)%96}" r="${.8+(k%3)*.4}" fill="${KR}" opacity="${.18+(k%4)*.1}"/>`;}
+    const yb=Y(n-1)+96;o+=`<path d="${bukit(n+1,yb,12,HH)}" fill="url(#sb)"/><circle cx="${cx}" cy="${HH+6}" r="66" fill="#FFF0CF"/>`;
+    let d=`M${cx} ${Y0-96}C${cx} ${Y0-40} ${X(0)} ${Y(0)-60} ${X(0)} ${Y(0)}`;for(let i=1;i<n;i++)d+=`C${X(i-1)} ${Y(i-1)+74} ${X(i)} ${Y(i)-74} ${X(i)} ${Y(i)}`;d+=`C${X(n-1)} ${Y(n-1)+66} ${cx} ${Y(n-1)+80} ${cx} ${HH}`;
+    o+=`<g clip-path="url(#pg)" fill="none"><path id="jl" d="${d}" stroke="${KR}" stroke-opacity=".7" stroke-width="37"/><path d="${d}" stroke="#1C1B1E" stroke-width="33"/><path d="${d}" stroke="${KR}" stroke-opacity=".65" stroke-width="2.5" stroke-dasharray="11 13"/></g>`;
+    BAB.forEach((b,i)=>{const x=X(i),y=Y(i),jd=b.topik.filter(kelar).length,q=jd/b.topik.length;o+=q>=1?`<circle cx="${x}" cy="${y}" r="15" fill="${KR}"/><path d="M${x-6} ${y} l4.5 4.5 l8 -9" fill="none" stroke="#1C1B1E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>`:i===KINI?`<circle cx="${x}" cy="${y}" r="24" fill="${KN}" opacity=".28"/><circle cx="${x}" cy="${y}" r="15" fill="${KN}"/><path d="M${x-4} ${y-7} l11 7 l-11 7Z" fill="#1C1B1E"/>`:`<circle cx="${x}" cy="${y}" r="13" fill="#1C1B1E" stroke="${KR}" stroke-opacity=".5" stroke-width="2.5"/>${q?`<circle cx="${x}" cy="${y}" r="13" fill="none" stroke="${KR}" stroke-width="4" pathLength="100" stroke-dasharray="${q*100} 100" transform="rotate(-90 ${x} ${y})"/>`:''}`;});
+    sv.innerHTML=o+'<g id="mb"></g>';
+    const jl=sv.querySelector('#jl'),mb=sv.querySelector('#mb'),pj=jl.getTotalLength();let a=0,b=pj;for(let k=0;k<22;k++){const m=(a+b)/2;jl.getPointAtLength(m).y<Y(KINI)-46?a=m:b=m;}
+    mb.innerHTML=`<path d="M12 -5L92 -34V34L12 5Z" fill="url(#lp)"/><rect x="-17" y="-10" width="34" height="20" rx="6" fill="${KR}"/><rect x="-9" y="-7.5" width="15" height="15" rx="3" fill="#36406F"/><rect x="-6" y="-6" width="9" height="12" rx="2" fill="#E2D6C6"/>`;
+    const taruh=l=>{const u=jl.getPointAtLength(l),w=jl.getPointAtLength(min(pj,l+2));mb.setAttribute('transform',`translate(${u.x} ${u.y}) rotate(${Math.atan2(w.y-u.y,w.x-u.x)*57.2958})`);};
+    cancelAnimationFrame(raf);if(calm||P.dataset.jalan)taruh(a);else{P.dataset.jalan=1;const t0=performance.now(),dr=max(0,a-330),f=q=>{if(!on)return;const k=min(1,(q-t0-250)/1700),e=k<=0?0:k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;taruh(dr+(a-dr)*e);if(k<1)raf=requestAnimationFrame(f);};taruh(dr);raf=requestAnimationFrame(f);}
+    P.querySelectorAll('.titik,.stasiun').forEach(e=>e.remove());BAB.forEach((b,i)=>{const kr=i%2,jd=b.topik.filter(kelar).length,e=el('button','titik'+(kr?' kiri':''),`${b.t}<small>${b.n}, ${jd}/${b.topik.length}</small>`);e.dataset.i=i;e.style.top=Y(i)+'px';e.style.width=min(230,max(A*2-52,W/2+A-46))+'px';kr?e.style.right=W-X(i)+26+'px':e.style.left=X(i)+26+'px';e.onclick=()=>buka(i);const z=el('button','stasiun');z.tabIndex=-1;z.setAttribute('aria-label','Roadmap '+b.t);z.style.left=X(i)+'px';z.style.top=Y(i)+'px';z.onclick=()=>buka(i);P.append(e,z);});}
+  const ro=new ResizeObserver(lukis);ro.observe(P);lukis();if(KINI>0||sudah)setTimeout(()=>on&&gulir(250+148*KINI-app.clientHeight*.45,1),calm?0:500);else gulir();
+  const ul=()=>{if(on&&!$('#lembar').childElementCount)go('peta');};document.addEventListener('progress',ul,{once:true});
+  return()=>{on=0;ro.disconnect();cancelAnimationFrame(raf);document.removeEventListener('progress',ul);};
+}

@@ -2,16 +2,21 @@
 function pena(host,v,sky){
   const c=el('canvas');c.setAttribute('role','img');c.setAttribute('aria-label',v.a||'Gambar');host.append(c);
   const g=c.getContext('2d');let W=0,H=0,x0,x1,y0,y1,kx,ky,ox,oy;
+  const label=(s,X,Y,a)=>{const al=g.globalAlpha,[u,w]=String(s).split('\n');ahir.push(()=>{g.save();g.globalAlpha=al;p.tp(u,X,Y,{c:AB,s:13,a,gl:'rgba(20,19,24,.9)'});if(w)p.tp(w,X,Y+14,{c:AB,s:11,a,al:.8,gl:'rgba(20,19,24,.9)'});g.restore();});};
   const o1=(o,f)=>{g.save();g.globalAlpha*=o.al??1;if((o.al??1)>0.004)f();g.restore();};
-  const p={g,c,sky,get W(){return W;},get H(){return H;},
+  let ahir=[];const p={g,c,sky,get W(){return W;},get H(){return H;},
     X:x=>ox+(x-x0)*kx,Y:y=>oy-(y-y0)*ky,ix:a=>x0+(a-ox)/kx,iy:b=>y0+(oy-b)/ky,
     lihat(a,b,e,f,eq){x0=a;x1=b;y0=e;y1=f;const l=20,la=v.pl??(!eq&&a>-.05*(b-a)&&a<=.001*(b-a)+1e-9&&a>=0?44:20),t=18,bw=v.pb??30,w=W-l-la,h=H-t-bw;kx=w/(b-a);ky=h/(f-e);if(eq){kx=ky=min(kx,ky);}ox=la+(w-kx*(b-a))/2;oy=H-bw-(h-ky*(f-e))/2;},
-    mulai(s){const q=min(devicePixelRatio||1,2);W=host.clientWidth;H=host.clientHeight;const a=round(W*q),b=round(H*q);if(c.width!==a||c.height!==b){c.width=a;c.height=b;}g.setTransform(q,0,0,q,0,0);g.clearRect(0,0,W,H);
+    mulai(s){const q=min(devicePixelRatio||1,2);W=host.clientWidth;H=host.clientHeight;const a=round(W*q),b=round(H*q);if(c.width!==a||c.height!==b){c.width=a;c.height=b;}g.setTransform(q,0,0,q,0,0);g.clearRect(0,0,W,H);ahir=[];
       const k=v.cam?v.cam(s,W/H):[...(v.x||[-1,1]),...(v.y||[-1,1])];p.lihat(...k,v.eq);g.lineCap='round';g.lineJoin='round';},
+    // angka sumbu ditulis paling akhir, biar gak ketutup kurva atau titik
+    tutup(){for(const f of ahir)f();ahir=[];},
+    // x pangkat a, o.s ukuran huruf
+    pk(b,e,X,Y,o={}){const z=o.s||28;g.font=`400 ${z}px "Instrument Serif",Georgia,serif`;const w=g.measureText(b).width,u=z*.62;g.font=`400 ${u}px "Instrument Serif",Georgia,serif`;const v=g.measureText(e).width,x=X-(w+v+1)/2;p.tp(b,x,Y,{...o,sf:1,s:z,a:'start'});p.tp(e,x+w+1,Y-z*.36,{...o,sf:1,s:u,a:'start'});},
     // sumbu, o.x o.y daftar angka yang ditulis, o.nx o.ny nama sumbu
     ax(o={}){o1({al:o.al??1},()=>{g.strokeStyle='rgba(220,214,235,.075)';g.lineWidth=1;g.beginPath();for(const t of o.x||[]){const a=Array.isArray(t)?t[0]:t;if(a!==0){g.moveTo(p.X(a),p.Y(y0));g.lineTo(p.X(a),p.Y(y1));}}if(o.y!==null)for(const t of o.y||[]){const a=Array.isArray(t)?t[0]:t;if(a!==0){g.moveTo(p.X(x0),p.Y(a));g.lineTo(p.X(x1),p.Y(a));}}g.stroke();g.strokeStyle='rgba(220,214,235,.42)';g.lineWidth=1.5;const Yo=p.Y(jepit(0,y0,y1)),Xo=p.X(jepit(0,x0,x1));g.beginPath();g.moveTo(p.X(x0)-8,Yo);g.lineTo(p.X(x1)+8,Yo);if(o.y!==null){g.moveTo(Xo,p.Y(y0)+8);g.lineTo(Xo,p.Y(y1)-8);}g.stroke();
-      for(const t of o.x||[]){const [a,s]=Array.isArray(t)?t:[t,nm(t)];p.t(s,a,jepit(0,y0,y1),{c:AB,dy:19,s:13});g.fillStyle=AB;g.fillRect(p.X(a)-.75,Yo-3,1.5,6);}
-      for(const t of o.y||[]){const [a,s]=Array.isArray(t)?t:[t,nm(t)];p.t(s,jepit(0,x0,x1),a,{c:AB,dx:-8,dy:5,s:13,a:'end'});g.fillStyle=AB;g.fillRect(Xo-3,p.Y(a)-.75,6,1.5);}
+      for(const t of o.x||[]){const [a,s]=Array.isArray(t)?t:[t,nm(t)];label(s,p.X(a),p.Y(jepit(0,y0,y1))+19,'center');g.fillStyle=AB;g.fillRect(p.X(a)-.75,Yo-3,1.5,6);}
+      for(const t of o.y||[]){const [a,s]=Array.isArray(t)?t:[t,nm(t)];label(s,p.X(jepit(0,x0,x1))-8,p.Y(a)+5,'end');g.fillStyle=AB;g.fillRect(Xo-3,p.Y(a)-.75,6,1.5);}
       if(o.nx)p.t(o.nx,x1,jepit(0,y0,y1),{c:AB,dy:-9,s:13,a:'end'});if(o.ny)p.t(o.ny,jepit(0,x0,x1),y1,{c:AB,dx:9,dy:4,s:13,a:'start'});});},
     jalur(f,a,b,n=180){g.beginPath();let up=1,ly=0;for(let i=0;i<=n;i++){const x=a+(b-a)*i/n,y=f(x),Yv=p.Y(y);if(!isFinite(y)||Yv<-H*3||Yv>H*4){up=1;continue;}if(!up&&abs(Yv-ly)>H*1.3)up=1;up?g.moveTo(p.X(x),Yv):g.lineTo(p.X(x),Yv);up=0;ly=Yv;}},
     f(f,a=x0,b=x1,o={}){o1(o,()=>{g.strokeStyle=o.c||KR;g.lineWidth=o.w||4;if(o.d)g.setLineDash(o.d===1?[2,8]:o.d);p.jalur(f,a,b,o.n);if(!o.d&&g.lineWidth>=3){const w=g.lineWidth,l=g.globalAlpha;g.globalAlpha=l*.1;g.lineWidth=w*3;g.stroke();g.globalAlpha=l;g.lineWidth=w;}g.stroke();});},

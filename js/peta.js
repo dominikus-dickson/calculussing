@@ -1,7 +1,7 @@
 // Peta. Satu malam di jalan, 12 perhentian dari matahari terbenam sampai subuh
 function peta(){
   const app=$('#app');app.innerHTML='';const P=el('div','peta');app.append(P);const n=BAB.length,nx=berikut(),KINI=nx?nx.bab:n-1,sudah=TOPIK.filter(kelar).length;
-  P.innerHTML=`<header><h1>Calculussing</h1><p>${sudah?`${sudah}/${TOPIK.length} topik`:`${TOPIK.length} topik`}</p></header>`;
+  P.innerHTML=`<header><h1>Calculussing</h1><p>${sudah?`${sudah}/${TOPIK.length} topik`:`${TOPIK.length} topik`}</p><button class="versi">${Baru.teks||Baru.dasar()}</button></header>`;P.querySelector('.versi').onclick=()=>Baru.cek(1);
   const sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('aria-hidden','true');P.prepend(sv);
   const masuk=t=>{const q=P.querySelector(`.titik[data-i="${t.bab}"]`)?.getBoundingClientRect();lembarTutup();tirai(t.bab,innerWidth/2,jepit((q?.top||300)+20,0,innerHeight),()=>go('t-'+t.id));};
   // daftar topik satu chapter

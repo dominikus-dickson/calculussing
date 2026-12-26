@@ -140,3 +140,6 @@ body:has(.peta)::before{content:"";position:absolute;top:0;left:0;right:0;height
 /* iPhone, app yang dipasang: 100% dan inset:0 kependekan setinggi area jam (WebKit 301108), 100vh setinggi layar */
 @media(display-mode:standalone),(display-mode:fullscreen){html,body{height:100vh;overflow:visible}body{position:relative;inset:auto}}
 html.pasang,.pasang body{height:100vh;overflow:visible}.pasang body{position:relative;inset:auto}
+
+.versi{display:block;margin:2px auto 0;min-height:32px;padding:0 14px;font-size:13px;color:var(--in2)}
+.kabar{position:fixed;left:16px;right:16px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:45;min-height:52px;border-radius:16px;background:var(--up);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 12px 30px rgba(0,0,0,.45);font-size:15px;animation:naik .35s both}.kabar b{color:var(--kuning);font-weight:600}

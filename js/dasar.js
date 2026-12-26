@@ -3,6 +3,8 @@ const $=(s,r=document)=>r.querySelector(s);
 const el=(t,c='',h='')=>{const e=document.createElement(t);if(c)e.className=c;e.innerHTML=h;return e;};
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const KR='#F7F0E4',KN='#FFC24A',CO='#FF8066',BI='#7CC8F2',UN='#B79CFF',AB='#A7A3BE';
+// sudut radian ditulis jadi derajat
+const DJ=x=>Math.round(x*180/Math.PI)+'°';
 // yang digulir cuma #app, badan halamannya diem biar gak bisa ketarik lewat ujung
 const gulir=(y=0,halus)=>$('#app').scrollTo({top:y,behavior:halus&&!calm?'smooth':'auto'});
 const jepit=(v,a,b)=>Math.max(a,Math.min(b,v));

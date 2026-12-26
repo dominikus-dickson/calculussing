@@ -31,7 +31,7 @@ function topik(id,mulai){
     const u=(now-mulaiT)/1000;if(v.l&&!drag&&!calm&&u<(v.lt||9)){v.l(cur,u);sibuk=1;}
     lukis();if(sibuk)requestAnimationFrame(tick);else run=0;};
   const gas=()=>{if(!run&&hidup){run=1;last=performance.now();requestAnimationFrame(tick);}};
-  const lukis=()=>{if(!p||!v)return;cur.k=tk<.5?2*tk*tk:1-pow2(-2*tk+2)/2;cur.yaw=yaw;cur.pit=pit;p.mulai(cur);p.g.save();const m=1-(1-muncul)*(1-muncul);p.g.globalAlpha=m;p.g.translate(p.W/2,p.H/2+(1-m)*14);const sc=z.k==='P'?.84+.16*m:1;p.g.scale(sc,sc);p.g.translate(-p.W/2,-p.H/2);try{v.d(p,cur);}catch(e){console.error('Gambar '+t.id+' '+i,e);}p.g.restore();if(gsInput)sinkron();};
+  const lukis=()=>{if(!p||!v)return;cur.k=tk<.5?2*tk*tk:1-pow2(-2*tk+2)/2;cur.yaw=yaw;cur.pit=pit;p.mulai(cur);p.g.save();const m=1-(1-muncul)*(1-muncul);p.g.globalAlpha=m;p.g.translate(p.W/2,p.H/2+(1-m)*14);const sc=z.k==='P'?.84+.16*m:1;p.g.scale(sc,sc);p.g.translate(-p.W/2,-p.H/2);try{v.d(p,cur);p.tutup();}catch(e){console.error('Gambar '+t.id+' '+i,e);}p.g.restore();if(gsInput)sinkron();};
   const pow2=q=>q*q;let gsInput=null,gsKey='';const sinkron=()=>{if(document.activeElement!==gsInput||!drag)gsInput.value=cur[gsKey];};
   const pilih=(k,keras)=>{if(k===ak&&!keras)return;ak=k;items.forEach((q,n)=>q.e.classList.toggle('on',n===k));const s={...awal};for(let n=0;n<=k;n++)Object.assign(s,items[n].s);for(const q in s)if(!(q in cur))cur[q]=s[q];tuju=s;tk=0;mulaiT=performance.now();if(calm){Object.assign(cur,s);tk=1;}gas();};
   // sinkron sama bacaan, dipakai kalau halamannya panjang

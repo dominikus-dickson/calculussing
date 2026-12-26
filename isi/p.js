@@ -114,12 +114,41 @@ x:'Tinggal satu modal lagi, aljabar yang bakal lu ulang ratusan kali di soal lim
 
 {id:'p5',t:'Aljabar yang kepake terus',s:'Factor, conjugate, gabung pecahan',
 p:[
-{k:'H',h:'Factor. Cari yang bisa dicoret.',n:'Selisih kuadrat dan kawan kawannya',v:{eq:1,x:[-.4,4.6],y:[-.3,3.2],a:'Kotak a kuadrat dikurang b kuadrat',s:{m:0},d(p,s){const a=3,b=1.2,m=s.m;p.r(0,0,a,a-b,{c:UN});p.r(m*a,(a-b)*(1),m*a+(a-b)*(1),a,{c:UN,al:1-abs(m-.5)*0});p.r(a-b,a-b,a,a,{c:CO,o:.5,al:1-m});p.t('a',a/2,0,{dy:18});p.t('b²',a-b/2,a-b/2,{al:1-m,dy:5});p.t(m>.6?'(a − b)(a + b)':'a² − b²',3.9,2.6,{c:KN,s:16});}},b:[
- F(r`a^2-b^2=(a-b)(a+b)`,'Potong kotak kecil dari kotak gede. Sisanya digeser, jadi persegi panjang.',{m:1}),
- F(r`a^2\pm2ab+b^2=(a\pm b)^2`,'Kuadrat sempurna. Kepake pas complete the square.',{m:0}),
- F(r`a^3-b^3=(a-b)(a^2+ab+b^2)`,'Selisih pangkat tiga juga selalu punya faktor (a − b).'),
- L([r`x^2-5x+6`,'Cari dua angka yang dikali 6, ditambah −5. Ketemu −2 dan −3.'],[r`=(x-2)(x-3)`,'']),
- L([r`\frac{x^2-9}{x-3}=\frac{(x-3)(x+3)}{x-3}`,'Atasnya selisih kuadrat.'],[r`=x+3\quad(x\ne3)`,'Dicoret, tapi catatannya jangan ilang. Cuma sah kalo $x\\ne3$.'])]},
+{k:'H',j:2600,h:'Selisih kuadrat. Gunting, puter, tempel.',n:'Dari mana (a − b)(a + b)',v:{eq:1,cepat:3.4,pb:26,x:[-1.1,7.5],y:[-.75,5.3],a:'Kotak a kuadrat dipotong b kuadrat, sisanya disusun jadi persegi panjang',s:{m:0},d(p,s){
+ const a=5,b=2,h=a-b,m=s.m,st=(u,v)=>{const q=jepit((m-u)/(v-u),0,1);return q*q*(3-2*q);},pot=st(.1,.9),wr=st(1.1,1.8),gs=st(2.1,2.95),ak=st(3.1,3.9),g=p.g,UB=campur(UN,BI,wr);
+ const kt=(x,y,w,t,c,sd)=>{g.save();g.translate(p.X(x),p.Y(y));g.rotate(sd);const X=abs(p.X(w)-p.X(0)),Y=abs(p.Y(t)-p.Y(0));g.fillStyle=c;g.globalAlpha*=.5;g.fillRect(-X/2,-Y/2,X,Y);g.restore();};
+ const gr=(x,y,w,t,c,sd,al)=>{g.save();g.globalAlpha*=al;g.translate(p.X(x),p.Y(y));g.rotate(sd);const X=abs(p.X(w)-p.X(0)),Y=abs(p.Y(t)-p.Y(0));g.strokeStyle=c;g.lineWidth=2;g.strokeRect(-X/2,-Y/2,X,Y);g.restore();};
+ // bekas kotak awal, biar keliatan asalnya
+ if(pot>0){p.l(0,h,0,a,{d:1,w:2,c:AB,al:gs*.7});p.l(0,a,a,a,{d:1,w:2,c:AB,al:.7*pot});p.l(a,a,a,h,{d:1,w:2,c:AB,al:.7*pot});}
+ // pojok b² yang dibuang
+ p.r(h,h,a,a,{c:campur(UN,CO,pot),o:.5,w:pot>.05?1.5:0,al:1-gs});
+ kt(a/2,h/2,a,h,UN,0);
+ const bx=h/2+(a+b/2-h/2)*gs+sin(PI*gs)*.5,by=h+b/2+(h/2-h-b/2)*gs+sin(PI*gs)*1.1,sd=PI/2*gs;kt(bx,by,h,b,UB,sd);
+ gr(a/2,h/2,a,h,UN,0,wr);gr(bx,by,h,b,UB,sd,wr);gr(a/2,a/2,a,a,UN,0,1-pot);
+ if(ak>0){g.save();g.globalAlpha*=ak;g.strokeStyle=KN;g.lineWidth=3;g.strokeRect(p.X(0),p.Y(h),p.X(a+b)-p.X(0),p.Y(0)-p.Y(h));g.restore();}
+ p.t('a²',a/2,a/2,{sf:1,s:40,dy:12,al:1-pot});p.t('b²',h+b/2,h+b/2,{sf:1,s:28,dy:9,al:pot*(1-gs)});
+ p.t('a',a/2,0,{dy:20,s:17});p.t('a',0,a/2,{dx:-14,dy:6,s:17,al:1-pot});
+ p.t('b',a,h+b/2,{dx:13,dy:6,s:17,al:pot*(1-gs)});p.t('b',h+b/2,a,{dy:-8,s:17,al:pot*(1-gs)});
+ p.t('a − b',0,h/2,{dx:-8,dy:6,s:15,a:'end',al:wr});p.t('b',0,h+b/2,{dx:-14,dy:6,s:17,al:wr*(1-gs)});p.t('a − b',h/2,a,{dy:-8,s:15,al:wr*(1-gs)});
+ p.t('b',a+b/2,0,{dy:20,s:17,al:gs});p.t('(a − b)(a + b)',(a+b)/2,h/2,{sf:1,s:30,dy:10,c:KN,al:ak});}},b:[
+ L([r`a^2`,'Mulai dari kotak gede. Sisinya a, jadi luasnya a kali a.',{m:0}],
+  [r`a^2-b^2`,'Gunting kotak kecil di pojok. Sisinya b, luasnya b². Yang kita cari itu luas **sisanya**.',{m:1}],
+  [r`a(a-b)+b(a-b)`,'Sisanya dibelah dua. Ungu di bawah, biru di atas. Dua duanya punya sisi yang sama, yaitu a − b.',{m:2}],
+  [r`(a-b)\text{ ketemu }(a-b)`,'Puter yang biru, tempel di samping yang ungu. Pas, karena tingginya sama.',{m:3}],
+  [r`a^2-b^2=(a-b)(a+b)`,'Jadi satu persegi panjang. Tingginya a − b, lebarnya a + b. Luasnya **gak berubah**, cuma bentuknya yang pindah.',{m:4}]),
+ F(r`5^2-2^2=(5-2)(5+2)`,'Coba pake angka. Kiri 25 − 4 = 21. Kanan 3 × 7 = 21. Sama.',{m:4})]},
+{k:'H',j:2600,h:'Factor. Cari yang bisa dicoret.',n:'Pola lain yang sering muncul',v:{eq:1,yaw:-.62,pit:.42,x:[-1.1,7.5],y:[-.75,5.3],a:'Gambar tiap pola factor',s:{g:0,t:0,c:0},d(p,s){const al=i=>jepit(1-abs(s.g-i)*2,0,1),g=p.g;
+ let k=al(0);if(k>0){const a=3,b=1.7,x=.9;p.r(x,0,x+a,a,{c:UN,al:k});p.r(x+a,0,x+a+b,a,{c:BI,al:k});p.r(x,a,x+a,a+b,{c:BI,al:k});p.r(x+a,a,x+a+b,a+b,{c:CO,al:k});p.t('a²',x+a/2,a/2,{sf:1,s:36,dy:11,al:k});p.t('ab',x+a+b/2,a/2,{sf:1,s:26,dy:8,al:k});p.t('ab',x+a/2,a+b/2,{sf:1,s:26,dy:8,al:k});p.t('b²',x+a+b/2,a+b/2,{sf:1,s:26,dy:8,al:k});p.t('a',x+a/2,0,{dy:20,s:17,al:k});p.t('b',x+a+b/2,0,{dy:20,s:17,al:k});p.t('a',x,a/2,{dx:-14,dy:6,s:17,al:k});p.t('b',x,a+b/2,{dx:-14,dy:6,s:17,al:k});}
+ k=al(1);if(k>0){const a=2,b=.95,t=s.t*.45,M=[],bx=(x0,y0,z0,x1,y1,z1,c)=>{const q=a/2;[x0,y0,z0,x1,y1,z1]=[x0-q,y0-q,z0-q,x1-q,y1-q,z1-q];const f=(n,...P)=>M.push({p:P,n,c,al:k});f([1,0,0],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]);f([-1,0,0],[x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0]);f([0,1,0],[x0,y1,z0],[x0,y1,z1],[x1,y1,z1],[x1,y1,z0]);f([0,-1,0],[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1]);f([0,0,1],[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]);f([0,0,-1],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0],[x1,y0,z0]);},h=a-b;
+  bx(0,-t,0,a,h-t,a,UN);bx(0,h,-t,a,a,h-t,BI);bx(-t,h,h,h-t,a,a,CO);
+  const S=min(p.H*.215,p.W*.165);p.tiga(M,{yaw:s.yaw,pit:s.pit,s:S,d:14,lt:k,x:p.W*.37,y:p.H*.5});
+  [['a²',UN],['ab',BI],['b²',CO]].forEach(([q,c],i)=>{const y=p.H*(.32+.17*i);g.save();g.globalAlpha*=k;g.fillStyle=c;g.beginPath();g.roundRect(p.W*.7,y-13,16,16,4);g.fill();g.restore();p.tp(q+' × (a − b)',p.W*.7+24,y+1,{s:15,a:'start',al:k});});}
+ k=al(2);if(k>0){p.kotak('−2',.36,.5,{sf:1,s:34,w:84,h:66,g:BI,al:k});p.kotak('−3',.64,.5,{sf:1,s:34,w:84,h:66,g:BI,al:k});p.tp('dikali jadi 6',p.W/2,p.H*.2,{s:17,c:KN,al:k});p.tp('ditambah jadi −5',p.W/2,p.H*.86,{s:17,c:KN,al:k});p.panah(.37,.36,.46,.24,{al:k,c:AB});p.panah(.63,.36,.54,.24,{al:k,c:AB});p.panah(.37,.64,.46,.77,{al:k,c:AB});p.panah(.63,.64,.54,.77,{al:k,c:AB});}
+ k=al(3);if(k>0){g.save();g.globalAlpha*=k;p.lihat(-1,5.4,0,8.6);p.ax({x:[3],y:[6]});p.f(x=>x+3,-1,5.4,{c:UN});p.l(3,0,3,6,{d:1,w:2,c:AB});p.l(0,6,3,6,{d:1,w:2,c:AB});p.d(3,6,{h:1,c:KN,r:8});p.t('y = x + 3',4.5,7.5,{dx:-14,a:'end',s:16});p.t('bolong di x = 3',3,6,{dx:16,dy:16,a:'start',s:15,c:KN});g.restore();}}},b:[
+ F(r`a^2+2ab+b^2=(a+b)^2`,'Kotak dengan sisi a + b. Isinya a², b², dan **dua** buah ab. Kalo tandanya minus, $a^2-2ab+b^2=(a-b)^2$.',{g:0,t:0}),
+ F(r`a^3-b^3=(a-b)(a^2+ab+b^2)`,'Kubus gede dibuang kubus kecil di pojok. Sisanya tiga lempeng, dan tebalnya sama semua, a − b.',{g:1,t:1}),
+ L([r`x^2-5x+6`,'Cari dua angka yang dikali 6, ditambah −5. Ketemu −2 dan −3.',{g:2}],[r`=(x-2)(x-3)`,'']),
+ L([r`\frac{x^2-9}{x-3}=\frac{(x-3)(x+3)}{x-3}`,'Atasnya selisih kuadrat, 9 itu $3^2$.',{g:3}],[r`=x+3\quad(x\ne3)`,'Dicoret, tapi catatannya jangan ilang. Cuma sah kalo $x\\ne3$. Di gambar, titik itu bolong.'])]},
 {k:'H',h:'Conjugate. Cara ngusir akar.',n:'Kali atas bawah sama pasangannya',v:{a:'Akar dikali pasangannya',s:{m:0},d(p,s){const m=s.m;p.kotak('√A − B',.5-.2*(1-m*.35),.42,{sf:1,s:28,g:CO});p.kotak('√A + B',.5+.2*(1-m*.35),.42,{sf:1,s:28,g:BI,al:.3+.7*m});p.tp('A − B²',p.W/2,p.H*.84,{sf:1,s:32,c:KN,al:m});}},b:[
  T('Pasangan dari $\\sqrt A-B$ itu $\\sqrt A+B$. Kalo dikali, akarnya ilang, karena polanya $(a-b)(a+b)=a^2-b^2$.',{m:1}),
  L([r`\frac{\sqrt{x+4}-2}{x}`,'Bikin atasnya bebas akar.'],[r`=\frac{\sqrt{x+4}-2}{x}\cdot\frac{\sqrt{x+4}+2}{\sqrt{x+4}+2}`,'Ini cuma dikali 1, jadi nilainya gak berubah.'],[r`=\frac{(x+4)-4}{x(\sqrt{x+4}+2)}`,'Atasnya $a^2-b^2$.'],[r`=\frac{1}{\sqrt{x+4}+2}`,'x nya kecoret.']),
@@ -129,11 +158,12 @@ p:[
  F(r`x^{-n}=\frac{1}{x^n},\quad x^{1/n}=\sqrt[n]{x},\quad x^{m/n}=\sqrt[n]{x^m}`,'Ubah akar jadi pangkat sebelum nyari derivative atau integral. Selalu.',{i:1}),
  F(r`x^ax^b=x^{a+b},\quad \frac{x^a}{x^b}=x^{a-b},\quad (x^a)^b=x^{ab}`,'',{i:2}),
  J('$(a+b)^2$ **bukan** $a^2+b^2$. Dan $\\frac{1}{a+b}$ **bukan** $\\frac1a+\\frac1b$. Kalo ragu, tes pake angka gampang.')]}],
+rs:{m:4},
 r:['Ketemu 0/0, coba **factor**. Ada akar, coba **conjugate**. Pecahan bertingkat, **satuin penyebut**.','Coretan cuma sah kalo yang dicoret **bukan 0**.','$\\sqrt{x^2}=|x|$.'],
 q:[['$\\frac{x^2-16}{x-4}$ buat $x\\ne4$?',['$x+4$','$x-4$','$x^2+4$'],0,'$(x-4)(x+4)$ dibagi $(x-4)$.',0,'Atasnya selisih kuadrat.'],
- ['Conjugate dari $\\sqrt{x+1}-3$?',['$\\sqrt{x+1}+3$','$\\sqrt{x-1}+3$','$3-\\sqrt{x+1}$'],0,'Cuma tanda tengahnya yang dibalik.',1],
- ['$\\sqrt{x^2}$ sama dengan?',['$|x|$','$x$','$\\pm x$'],0,'Akar gak pernah negatif.',1,'Coba isi x = −3.'],
- ['$\\frac{1}{\\sqrt x}$ sebagai pangkat?',['$x^{-1/2}$','$x^{1/2}$','$x^{-2}$'],0,'Akar jadi pangkat setengah, terus dibawah jadi minus.',2]],
+ ['Conjugate dari $\\sqrt{x+1}-3$?',['$\\sqrt{x+1}+3$','$\\sqrt{x-1}+3$','$3-\\sqrt{x+1}$'],0,'Cuma tanda tengahnya yang dibalik.',2],
+ ['$\\sqrt{x^2}$ sama dengan?',['$|x|$','$x$','$\\pm x$'],0,'Akar gak pernah negatif.',2,'Coba isi x = −3.'],
+ ['$\\frac{1}{\\sqrt x}$ sebagai pangkat?',['$x^{-1/2}$','$x^{1/2}$','$x^{-2}$'],0,'Akar jadi pangkat setengah, terus dibawah jadi minus.',3]],
 x:'Modal lengkap. Sekarang masuk **Chapter 0**, dan kita bikin barang utama kalkulus, function.'}
 ],{derivative:'Secepat apa sesuatu berubah **pas di satu titik**. Slope dari tangent line.',integral:'Total yang kekumpul. Area di bawah curve, dihitung sebagai limit dari jumlah potongan tipis.',counterexample:'Satu contoh yang bikin kalimat "for every" jadi false.','triangle inequality':'$|a+b|\\le|a|+|b|$. Jalan muter gak pernah lebih pendek dari jalan lurus.',radian:'Ukuran sudut pake panjang jalan di pinggir circle berjari jari 1. Satu puteran penuh $2\\pi$.'});
 SOAL.p=[

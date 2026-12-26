@@ -66,3 +66,6 @@ function putar(ro,a,b,ang,o={}){const M=[],nx=o.nx||36,na=max(2,round((o.na||26)
   for(const [x,d]of[[a,-1],[b,1]])for(let j=0;j<na;j++){const t=ang*j/na,s=ang*(j+1)/na,q=ri?ri(x):0;if(ro(x)>.001)M.push({p:[pt(x,q,t),pt(x,ro(x),t),pt(x,ro(x),s),pt(x,q,s)],n:Y?[0,d,0]:[d,0,0],c:o.cs||campur(c,KR,.25),al:o.al});}
   if(ang<2*PI-.01)for(const t of[0,ang])for(let i=0;i<nx;i++){const u=a+(b-a)*i/nx,w=a+(b-a)*(i+1)/nx;M.push({p:[pt(u,ri?ri(u):0,t),pt(w,ri?ri(w):0,t),pt(w,ro(w),t),pt(u,ro(u),t)],n:Y?[-sin(t),0,cos(t)]:[0,-sin(t),cos(t)],c:o.cp||KN,al:(o.al??1)*.9});}
   return M;}
+
+// balok 3D buat p.tiga
+function balok3(M,x0,y0,z0,x1,y1,z1,c,al){const f=(n,...P)=>M.push({p:P,n,c,al});f([1,0,0],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]);f([-1,0,0],[x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0]);f([0,1,0],[x0,y1,z0],[x0,y1,z1],[x1,y1,z1],[x1,y1,z0]);f([0,-1,0],[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1]);f([0,0,1],[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]);f([0,0,-1],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0],[x1,y0,z0]);}

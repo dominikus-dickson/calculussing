@@ -2,7 +2,8 @@
 const JENIS={G:'Gambaran',T:'Teori',H:'Hitungan',P:'Perdalam',K:'Kepake',R:'Rangkum'},MASUK={G:'Lihat gambaran',T:'Masuk teori',H:'Masuk hitungan',P:'Perdalam',K:'Kepake di mana',R:'Rangkum'};
 const PANAH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>';
 function halamanTopik(t){const P=t.p.map(p=>p);P.push({k:'R',h:'Yang harus nempel.',v:t.p[t.rv||0].v,rs:t.rs,r:t.r,q:t.q,x:t.x});return P;}
-function isiBalok(b){const L=(rows)=>rows.map(([f,a,s],i)=>`<li class="lk"${s?` data-s="${i}"`:''}><div class="rm">${rumus(f,1)}</div>${a?`<p>${tx(a)}</p>`:''}</li>`).join('');
+const TX=tx;
+function isiBalok(b){const tx=s=>TX(Atur.teks(s));const L=(rows)=>rows.map(([f,a,s],i)=>`<li class="lk"${s?` data-s="${i}"`:''}><div class="rm">${rumus(f,1)}</div>${a?`<p>${tx(a)}</p>`:''}</li>`).join('');
   switch(b.b){
     case'T':return `<p class="tk">${tx(b.t)}</p>`;
     case'H':return `<h2 class="sub">${tx(b.t)}</h2>`;
@@ -19,7 +20,7 @@ function isiBalok(b){const L=(rows)=>rows.map(([f,a,s],i)=>`<li class="lk"${s?` 
 function pasRumus(h){h.querySelectorAll('.rm').forEach(e=>{e.style.fontSize='';const w=e.clientWidth,k=e.firstElementChild;if(!w||!k)return;const q=e.scrollWidth;if(q>w+1)e.style.fontSize=max(.66,w/q*.985)*100+'%';});}
 function topik(id,mulai){
   const t=TOPIK.find(q=>q.id===id);if(!t){go('peta');return()=>{};}
-  const HAL=halamanTopik(t),app=$('#app');app.innerHTML='';
+  Atur.kunci=t.id==='p4';const HAL=halamanTopik(t),app=$('#app');app.innerHTML='';
   const root=el('div','topik'),kp=el('header','kepala'),pg=el('div','panggung'),is=el('main','isi'),kk=el('footer','kaki');
   kp.innerHTML=`<div class="baris"><button class="bulat" aria-label="Balik ke peta">${PANAH}</button><h2>${t.t}</h2></div><div class="jalur" role="tablist"></div>`;root.append(kp,pg,is,kk);app.append(root);
   let i=0,z,v,p,run=0,last=0,tm=0,hidup=1,items=[],ak=-1,awal={},cur={},tuju={},tk=0,mulaiT=0,drag=0,auto=0,muncul=1,geserSendiri=0,yaw=0,pit=0,hint=null;
@@ -28,7 +29,7 @@ function topik(id,mulai){
   const tick=now=>{if(!hidup)return;const d=min(.04,(now-last)/1000)||.016;last=now;let sibuk=0;const e=1-exp(-d*(v.cepat||5.2));
     for(const k in tuju){const a=cur[k],b=tuju[k];if(typeof b!=='number'||typeof a!=='number'){cur[k]=b;continue;}const s=abs(b-a);if(s>max(1e-4,abs(b)*4e-4)){cur[k]=a+(b-a)*e;sibuk=1;}else cur[k]=b;}
     if(tk<1){tk=min(1,tk+d/(v.lama||1.1));sibuk=1;}if(muncul<1){muncul=min(1,muncul+d/.55);sibuk=1;}
-    const u=(now-mulaiT)/1000;if(v.l&&!drag&&!calm&&u<(v.lt||9)){v.l(cur,u);sibuk=1;}
+    const u=(now-mulaiT)/1000;if(v.l&&!drag&&!calm&&Atur.jalan()&&u<(v.lt||9)){v.l(cur,u);sibuk=1;}
     lukis();if(sibuk)requestAnimationFrame(tick);else run=0;};
   const gas=()=>{if(!run&&hidup){run=1;last=performance.now();requestAnimationFrame(tick);}};
   const lukis=()=>{if(!p||!v)return;cur.k=tk<.5?2*tk*tk:1-pow2(-2*tk+2)/2;cur.yaw=yaw;cur.pit=pit;p.mulai(cur);p.g.save();const m=1-(1-muncul)*(1-muncul);p.g.globalAlpha=m;p.g.translate(p.W/2,p.H/2+(1-m)*14);const sc=z.k==='P'?.84+.16*m:1;p.g.scale(sc,sc);p.g.translate(-p.W/2,-p.H/2);try{v.d(p,cur);p.tutup();}catch(e){console.error('Gambar '+t.id+' '+i,e);}p.g.restore();if(gsInput)sinkron();};
@@ -56,7 +57,7 @@ function topik(id,mulai){
     kk.append(g);
     panggung();muncul=calm?1:0;tk=calm?1:0;mulaiT=performance.now();
     const muat=()=>innerWidth>=900?is.scrollHeight<=is.clientHeight+8:app.scrollHeight<=app.clientHeight+8;
-    if(items.length&&!calm&&z.k!=='R'){auto=1;let q=0;const kelihatan=()=>{const e=items[q]?.e.getBoundingClientRect();return e&&e.top<innerHeight-110;};const maju=()=>{if(!auto||!hidup||geserSendiri)return;if(q<items.length&&(muat()||kelihatan())){pilih(q++);tm=setTimeout(maju,z.j||1900);}else if(q>=items.length){auto=0;items.forEach(e=>e.e.classList.remove('on'));}};tm=setTimeout(maju,650);}
+    if(items.length&&!calm&&Atur.jalan()&&z.k!=='R'){auto=1;let q=0;const kelihatan=()=>{const e=items[q]?.e.getBoundingClientRect();return e&&e.top<innerHeight-110;};const maju=()=>{if(!auto||!hidup||geserSendiri)return;if(q<items.length&&(muat()||kelihatan())){pilih(q++);tm=setTimeout(maju,z.j||1900);}else if(q>=items.length){auto=0;items.forEach(e=>e.e.classList.remove('on'));}};tm=setTimeout(maju,650);}
     else if(items.length&&z.k!=='R')pilih(calm?items.length-1:0);
     gas();}
   function rangkum(){const u=el('ul','inti',z.r.map(q=>`<li>${tx(q)}</li>`).join(''));is.append(u);const kq=el('div','cekk');is.append(kq);let n=0;const Q=z.q.slice(0,3);
@@ -73,7 +74,7 @@ function topik(id,mulai){
   const w1=()=>mulaiGeser(),ev=[['wheel',w1],['touchmove',w1]];ev.forEach(([a,b])=>addEventListener(a,b,{passive:true}));app.addEventListener('scroll',skrol,{passive:true});is.addEventListener('scroll',skrol,{passive:true});
   const key=e=>{if(/INPUT|TEXTAREA/.test(document.activeElement?.tagName))return;if(e.key==='ArrowRight'&&i<HAL.length-1)buka(i+1,1);if(e.key==='ArrowLeft'&&i)buka(i-1,-1);};addEventListener('keydown',key);
   buka(mulai??(kelar(t)?0:min(HAL.length-1,max(0,(Save.s.t[t.id]||1)-1))));
-  return()=>{hidup=0;clearTimeout(tm);ro.disconnect();ev.forEach(([a,b])=>removeEventListener(a,b));app.removeEventListener('scroll',skrol);removeEventListener('keydown',key);};
+  return()=>{hidup=0;Atur.kunci=0;clearTimeout(tm);ro.disconnect();ev.forEach(([a,b])=>removeEventListener(a,b));app.removeEventListener('scroll',skrol);removeEventListener('keydown',key);};
 }
 // Satu soal. Salah pertama dapet petunjuk, bukan jawaban
 function soalBox(q,qid,o={}){let [tanya,ops,a,w,,h]=q;const b=el('div','sb');{const u=ops.map((_,i)=>i);for(let i=u.length-1;i>0;i--){const j=floor(Math.random()*(i+1));[u[i],u[j]]=[u[j],u[i]];}a=u.indexOf(a);ops=u.map(i=>ops[i]);}let coba=0,beres=0;const pj=ops.some(s=>polos(s).length>(/\$/.test(s)?9:11));

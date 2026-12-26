@@ -2,7 +2,7 @@
 function pena(host,v,sky){
   const c=el('canvas');c.setAttribute('role','img');c.setAttribute('aria-label',v.a||'Gambar');host.append(c);
   const g=c.getContext('2d');let W=0,H=0,x0,x1,y0,y1,kx,ky,ox,oy;
-  const label=(s,X,Y,a)=>{const al=g.globalAlpha,[u,w]=String(s).split('\n');ahir.push(()=>{g.save();g.globalAlpha=al;p.tp(u,X,Y,{c:AB,s:13,a,gl:'rgba(20,19,24,.9)'});if(w)p.tp(w,X,Y+14,{c:AB,s:11,a,al:.8,gl:'rgba(20,19,24,.9)'});g.restore();});};
+  const label=(s,X,Y,a)=>{const al=g.globalAlpha,q=String(s).split('\n'),rd=Atur.rad()&&/°/.test(q[0]),[u,w]=rd&&q[1]?[q[1],q[0]]:[Atur.teks(q[0]),q[1]];ahir.push(()=>{g.save();g.globalAlpha=al;p.tp(u,X,Y,{c:AB,s:13,a,gl:'rgba(20,19,24,.9)'});if(w)p.tp(w,X,Y+14,{mentah:1,c:AB,s:11,a,al:.8,gl:'rgba(20,19,24,.9)'});g.restore();});};
   const o1=(o,f)=>{g.save();g.globalAlpha*=o.al??1;if((o.al??1)>0.004)f();g.restore();};
   let ahir=[];const p={g,c,sky,get W(){return W;},get H(){return H;},
     X:x=>ox+(x-x0)*kx,Y:y=>oy-(y-y0)*ky,ix:a=>x0+(a-ox)/kx,iy:b=>y0+(oy-b)/ky,
@@ -28,7 +28,7 @@ function pena(host,v,sky){
     r(a,b,d,e,o={}){o1(o,()=>{const x=p.X(min(a,d)),y=p.Y(max(b,e)),w=abs(p.X(d)-p.X(a)),h=abs(p.Y(e)-p.Y(b));g.globalAlpha*=o.o??.42;g.fillStyle=o.c||UN;g.fillRect(x,y,w,h);g.globalAlpha=(o.al??1)*.9;if(o.w!==0){g.strokeStyle=o.c||UN;g.lineWidth=o.w||1.5;g.strokeRect(x,y,w,h);}});},
     d(x,y,o={}){o1(o,()=>{g.beginPath();g.arc(p.X(x),p.Y(y),o.r||7,0,7);if(o.h){g.fillStyle=o.bg||sky.s[1];g.fill();g.strokeStyle=o.c||KN;g.lineWidth=3;g.stroke();}else{const l=g.globalAlpha;g.fillStyle=o.c||KR;g.globalAlpha=l*.2;g.arc(p.X(x),p.Y(y),(o.r||7)*1.9,0,7);g.fill();g.globalAlpha=l;g.beginPath();g.arc(p.X(x),p.Y(y),o.r||7,0,7);g.fill();}});},
     t(s,x,y,o={}){p.tp(s,p.X(x)+(o.dx||0),p.Y(y)+(o.dy||0),o);},
-    tp(s,X,Y,o={}){o1(o,()=>{g.font=o.sf?`400 ${o.s||26}px "Instrument Serif",Georgia,serif`:`500 ${o.s||15}px Inter,system-ui,sans-serif`;g.textAlign=o.a||'center';g.lineWidth=4;g.strokeStyle=o.gl||'rgba(14,12,28,.66)';g.strokeText(s,X,Y);g.fillStyle=o.c||KR;g.fillText(s,X,Y);});},
+    tp(s,X,Y,o={}){if(!o.mentah)s=Atur.teks(s);o1(o,()=>{g.font=o.sf?`400 ${o.s||26}px "Instrument Serif",Georgia,serif`:`500 ${o.s||15}px Inter,system-ui,sans-serif`;g.textAlign=o.a||'center';g.lineWidth=4;g.strokeStyle=o.gl||'rgba(14,12,28,.66)';g.strokeText(s,X,Y);g.fillStyle=o.c||KR;g.fillText(s,X,Y);});},
     // garis miring lewat satu titik, panjang dalam piksel
     m(x,y,s,L,o={}){const a=kx,b=s*ky,n=hypot(a,b)||1,dx=a/n*L,dy=b/n*L;o1(o,()=>{g.strokeStyle=o.c||KN;g.lineWidth=o.w||4;if(o.d)g.setLineDash([2,8]);g.beginPath();g.moveTo(p.X(x)-dx*(o.kiri??1),p.Y(y)+dy*(o.kiri??1));g.lineTo(p.X(x)+dx,p.Y(y)-dy);g.stroke();});},
     besar(k,val,o={}){const x=o.x??18,y=o.y??30;p.tp(k,x,y,{a:o.a||'start',c:AB,s:14,al:o.al});p.tp(val,x,y+36,{a:o.a||'start',sf:1,s:o.s||38,c:o.c||KN,al:o.al});},

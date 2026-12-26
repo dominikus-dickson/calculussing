@@ -46,6 +46,11 @@ const Save={
   s:{v:1,fmt:3,at:0,t:{},b:{},m:{},best:0,n:0},ref:null,q:0,kirim:0,lagi:0,
   naik(d){if(!d||d.v!==1)return null;if(d.fmt===3)return d;const o={v:1,fmt:3,at:d.at||0,t:{},b:{},m:{},best:d.best||0,n:d.n||0};
     for(const [a,b] of [['apa','p1'],['function','0-2'],['tangent','1-1'],['limit','1-2'],['derivative','4-1']])if(d.done?.[a])o.t[b]=99;return o;},
+  // dua catatan progress jadi satu, yang paling jauh menang. rst itu kapan terakhir sengaja diulang, catatan sebelum itu gak ikut
+  gabung(a,d,paksa){if(!paksa){if((a.rst||0)>(d.at||0))return a;if((d.rst||0)>(a.at||0))return d;}const baru=(d.at||0)>(a.at||0),t={...a.t};for(const k in d.t||{})t[k]=max(t[k]||0,d.t[k]);return {...(baru?a:d),...(baru?d:a),t,m:gabungMM(a.m,d.m,baru),b:{...(d.b||{}),...(a.b||{})},best:max(d.best||0,a.best||0),n:max(d.n||0,a.n||0),...(a.rst||d.rst?{rst:max(a.rst||0,d.rst||0)}:{})};},
+  // isi file backup dibaca satu satu, yang aneh dibuang
+  bersih(d){const A=v=>+v||0,O=(o,f,y=()=>1)=>Object.fromEntries(Object.entries(o&&typeof o==='object'?o:{}).filter(([k])=>y(k)).map(([k,v])=>[k,f(v)])),T=new Set(TOPIK.map(t=>t.id)),o=d.o||{},s={v:1,fmt:3,at:A(d.at),t:O(d.t,v=>jepit(A(v),0,99),k=>T.has(k)),b:O(d.b,v=>jepit(A(v),-1,3),k=>T.has(k.split('/')[0])),m:O(d.m,m=>({l:jepit(A(m?.l)||1,1,3),d:A(m?.d)&7,r:String(m?.r||'').replace(/[^01]/g,'').slice(-10),g:[0,1,2].map(i=>String(m?.g?.[i]||'').replace(/[^0-9A-Za-z_-]/g,'').slice(0,40))}),k=>!!MMB[k]),best:A(d.best),n:A(d.n),o:{z:[0,1,2].includes(o.z)?o.z:1,auto:o.auto===0?0:1,sudut:o.sudut==='rad'?'rad':'der'}};
+    if(T.has(d.akhir))s.akhir=d.akhir;if(MMB[d.ma])s.ma=+d.ma;if(d.bk)s.bk=A(d.bk);return s;},
   lokal(){try{localStorage.setItem('pulau',JSON.stringify(this.s));}catch{}},
   load(){try{const j=this.naik(JSON.parse(localStorage.getItem('pulau')||'null'));if(j)Object.assign(this.s,j);}catch{}this.s.m=this.s.m||{};},
   put(){this.s.at=Date.now();this.lokal();clearTimeout(this.q);this.q=setTimeout(()=>this.push(),1200);},
@@ -53,7 +58,7 @@ const Save={
   async push(){clearTimeout(this.q);if(!this.ref)return;if(this.kirim){this.lagi=1;return;}this.kirim=1;try{await this.ref.set(JSON.parse(JSON.stringify(this.s)));}catch(e){console.warn('Progress belum kesimpen ke akun',e);}this.kirim=0;if(this.lagi){this.lagi=0;this.q=setTimeout(()=>this.push(),1200);}},
   async cloud(){try{if(!window.claude?.use)return;const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;
       const ref=db.doc('data/users/'+id+'/main'),snap=await ref.get();if(!snap.exists&&snap.metadata?.fromCache)return;const d=this.naik(snap.exists?snap.data():null);
-      if(d){const a=this.s,baru=(d.at||0)>(a.at||0),t={...a.t};for(const k in d.t||{})t[k]=max(t[k]||0,d.t[k]);this.s={...(baru?a:d),...(baru?d:a),t,m:gabungMM(a.m,d.m,baru),b:{...(d.b||{}),...(a.b||{})},best:max(d.best||0,a.best||0),n:max(d.n||0,a.n||0)};this.lokal();}
+      if(d){this.s=this.gabung(this.s,d);Atur.pasang();this.lokal();}
       this.ref=ref;if(this.s.at&&(!d||this.s.at>(d.at||0)||JSON.stringify(d.m||{})!==JSON.stringify(this.s.m)))this.push();if(d)document.dispatchEvent(new Event('progress'));
     }catch(e){console.warn('Akun belum kebaca, progress disimpen di browser ini',e);}}
 };

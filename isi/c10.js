@@ -148,7 +148,7 @@ p:[
  V('1','**Bisa dipisah?** Separable, paling cepet.',{i:0}),V('2','**Semua pangkat totalnya sama?** Homogeneous.',{i:1}),V('3','**y nya pangkat 1?** Linear. Standard form dulu.',{i:2}),V('4','**Linear plus yⁿ di kanan?** Bernoulli.',{i:3}),V('5','**Gak masuk mana mana?** Coba anggep x function dari y.',{i:4}),
  T('Cek akhir yang gratis. **Turunin jawaban lu, masukin ke soal.** Cocok berarti bener, gak perlu kunci jawaban.')]}],
 rv:0,rs:{t:5},r:['Cooling, $T=T_S+(T_0-T_S)e^{-rt}$.','Tank, ubah V ke h, terus separable.','Kenalin jenisnya, baru hitung.','Baca lagi yang ditanya.'],
-q:[['Kopi 90° di ruangan 25°. T(t) nya?',['$25+65e^{-rt}$','$90e^{-rt}$','$25+90e^{-rt}$'],0,'Yang meluruh selisihnya, 65.',0],
+q:[['Kopi 90°C di ruangan 25°C. T(t) nya?',['$25+65e^{-rt}$','$90e^{-rt}$','$25+90e^{-rt}$'],0,'Yang meluruh selisihnya, 65.',0],
  ['$y\'=\\frac{x+y}{x}$. Jenisnya?',['Homogeneous dan linear','Separable','Bernoulli'],0,'1 + y/x. Bisa z = y/x, bisa juga integrating factor.',2,'Tulis jadi 1 + y/x.'],
  ['$y\'+y=y^3$. Paling cocok?',['Bernoulli atau separable','Linear','Homogeneous'],0,'Kanannya cuma y, jadi separable juga bisa.',2]],
 x:'**Lu nyampe.** 🌅 Dari slope garis lurus sampe nebak masa depan dari satu persamaan. Sekarang buka **Latihan**, spam campur semua chapter. Yang masih salah, balik ke topiknya. Itu cara paling cepet buat nguasain beneran.'}

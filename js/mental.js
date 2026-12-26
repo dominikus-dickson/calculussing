@@ -75,7 +75,7 @@ function mental(){
   const tunggu=()=>{dalam(true);layar(el('p','','Sebentar, soalnya lagi diambil.'));};
   const gagal=f=>{layar(el('h1','','Soalnya gak kebuka'),el('p','','Koneksinya mungkin putus. Coba lagi.'),tombol('utama','Coba lagi',f),tombol('sisi lbr','Balik',menu));};
   // ambil satu soal yang belum pernah muncul, dan sebisa mungkin beda bentuk dari yang barusan
-  let akhir='';const ambilSoal=(p,l,mau)=>{const A=MM[p][l-1],g=mmS(p).g[l-1],B=[];for(let i=0;i<A.length;i++)if(!Bit.ada(g,i))B.push(i);if(!B.length)return null;let C=mau===undefined?B.filter(i=>p+'.'+l+'.'+A[i][0]!==akhir):B.filter(i=>A[i][0]===mau);if(!C.length)C=B;const i=ambil(C),q=A[i];akhir=p+'.'+l+'.'+q[0];
+  let akhir='';const ambilSoal=(p,l,mau)=>{const A=MM[p][l-1],g=mmS(p).g[l-1],B=[];for(let i=0;i<A.length;i++)if(!Bit.ada(g,i))B.push(i);if(!B.length)return null;let C=mau===undefined?B.filter(i=>p+'.'+l+'.'+A[i][0]!==akhir):B.filter(i=>A[i][0]===mau);if(!C.length)C=B;const i=ambil(C),q=Atur.soal(A[i]);akhir=p+'.'+l+'.'+q[0];
     const s=mmS(p);s.g[l-1]=Bit.isi(s.g[l-1],i);Save.s.m[p]=s;const h=hariIni();Save.s.h=Save.s.h?.d===h?{d:h,n:Save.s.h.n+1}:{d:h,n:1};Save.put();const o=kocok(q[2].map((_,k)=>k));return {p,l,f:q[0],t:q[1],o:o.map(k=>q[2][k]),b:o.indexOf(0),w:q[3]};};
   const kepala=(judul,sub,tutup)=>{const h=el('header','mk',`<button class="bulat" aria-label="Berhenti">${PANAH}</button><div><b>${judul}</b><small>${sub}</small></div><span class="ms"></span>`);h.firstChild.onclick=tutup;return h;};
   // satu sesi. ganti() ngasih soal berikutnya atau null

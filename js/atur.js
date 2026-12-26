@@ -1,5 +1,4 @@
 // Setting. Pilihannya ikut kesimpen bareng progress, di Save.s.o
-const GEAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.81 10.37L21.51 10.71L21.51 13.29L18.81 13.63L17.97 15.66L19.64 17.81L17.81 19.64L15.66 17.97L13.63 18.81L13.29 21.51L10.71 21.51L10.37 18.81L8.34 17.97L6.19 19.64L4.36 17.81L6.03 15.66L5.19 13.63L2.49 13.29L2.49 10.71L5.19 10.37L6.03 8.34L4.36 6.19L6.19 4.36L8.34 6.03L10.37 5.19L10.71 2.49L13.29 2.49L13.63 5.19L15.66 6.03L17.81 4.36L19.64 6.19L17.97 8.34Z"/><circle cx="12" cy="12" r="2.9"/></svg>';
 const Atur={
   kunci:0,get o(){return Save.s.o||{};},
   set(k,v){Save.s.o={...Save.s.o,[k]:v};Save.put();this.pasang();},
@@ -28,7 +27,7 @@ const Cadang={
 };
 function setting(){
   const app=$('#app');app.innerHTML='';const p=el('main','lat atur masuk');app.append(p);gulir();
-  const kepala=el('header','ath',`<button class="bulat" aria-label="Balik ke peta">${PANAH}</button><h1>Setting</h1>`);kepala.firstChild.onclick=()=>go('peta');p.append(kepala);
+  p.append(el('h1','','Setting'));
   const grup=(j,...k)=>{const g=el('section','',`<h2>${j}</h2>`),c=el('div','ak');c.append(...k);g.append(c);p.append(g);};
   const pilihan=(t,k,awal,L)=>{const b=el('div','ab',`<span>${t}</span>`),s=el('div','seg');s.setAttribute('role','radiogroup');s.setAttribute('aria-label',t);const cek=()=>[...s.children].forEach((e,i)=>e.setAttribute('aria-checked',L[i][1]===(Atur.o[k]??awal)));
     L.forEach(([n,v])=>{const e=el('button','',n);e.setAttribute('role','radio');e.onclick=()=>{Atur.set(k,v);cek();};s.append(e);});cek();b.append(s);return b;};

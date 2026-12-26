@@ -1,1 +1,1 @@
-const VERSI={n:'1.9',tgl:'26 Des, 15.34'};
+const VERSI={n:'1.10',tgl:'26 Des, 16.03'};

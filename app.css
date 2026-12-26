@@ -12,8 +12,8 @@ b.k{font-weight:400;color:var(--kuning)}
 .utama:active,.sisi:active{transform:scale(.98)}
 .sisi{min-height:60px;padding:10px 20px;border-radius:16px;background:var(--up);font-weight:500}
 
-#nav{flex:none;z-index:20;display:flex;justify-content:center;gap:8px;padding:6px 12px max(8px,env(safe-area-inset-bottom,0px));background:var(--bg)}
-#nav button{flex:1;white-space:nowrap;max-width:150px;min-height:52px;display:grid;justify-items:center;gap:2px;font-size:13px;color:var(--in2);border-radius:12px}
+#nav{flex:none;z-index:20;display:flex;justify-content:center;gap:2px;padding:6px 6px max(8px,env(safe-area-inset-bottom,0px));background:var(--bg)}
+#nav button{flex:1;padding:0;white-space:nowrap;max-width:150px;min-height:52px;display:grid;justify-items:center;gap:2px;font-size:12px;letter-spacing:-.005em;color:var(--in2);border-radius:12px}
 #nav button[aria-current]{color:var(--ink);font-weight:500}
 #nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .dalam #nav{display:none}
@@ -141,10 +141,9 @@ body:has(.peta)::before{content:"";position:absolute;top:0;left:0;right:0;height
 @media(display-mode:standalone),(display-mode:fullscreen){html,body{height:100vh;overflow:visible}body{position:relative;inset:auto}}
 html.pasang,.pasang body{height:100vh;overflow:visible}.pasang body{position:relative;inset:auto}
 
-.gear{position:absolute;top:4px;right:8px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--ink);opacity:.8}.gear svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
 
 /* setting */
-.ath{display:flex;align-items:center;gap:12px}.ath h1{margin:0}.atur h2{margin:24px 0 8px}
+.atur h2{margin:24px 0 8px}
 .ak{border-radius:16px;background:var(--st);overflow:hidden}.ab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:60px;padding:8px 16px;text-align:left;font-weight:500;line-height:1.3}.ab+.ab{border-top:1px solid var(--up)}.ab small{font-weight:400;font-size:calc(15px*var(--z,1));color:var(--in2);font-variant-numeric:tabular-nums}button.ab:active{background:var(--up)}.ab:focus-visible{outline-offset:-3px}
 .ab.bhy,.sisi.bhy{color:var(--coral)}
 .seg{display:flex;padding:3px;border-radius:13px;background:var(--bg)}.seg button{min-height:44px;min-width:52px;padding:0 9px;border-radius:10px;font-size:15px;color:var(--in2);transition:background .2s,color .2s}.seg [aria-checked=true]{background:var(--ink);color:#17131C;font-weight:600}
